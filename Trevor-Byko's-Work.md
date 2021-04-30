@@ -9,7 +9,7 @@ The primary difficulty that I found was in that many files were not actually use
 Fully understanding the valve API and locating the valves on the network proved to be the first step in a frustrating process of making a software connection with the valves.
 My first hardware interaction design used an incomplete portion of the Adam API in order to try to directly access the status of the valve using socket level communication to read voltage levels on the Adam module, and map those across to various states.
 
-![Adam State Mappings](https://imgur.com/a/BIQeyyJ)
+![Adam State Mappings](https://imgur.com/a/BIQeyyJ.jpg)
 
 This proved to be in-sufficient and resulted in some weird errors when attempting to run it. This was because the portions of the code that I had repurposed were (presumedly) left over from an older version of the software designed with Python3 in mind, while the Adam API was built for Python 2 in order to rely on a particular type definition that was no longer supported in Python 3. After redesigning a few of the variable types, the API worked as it was intended, and I was able to fully implement the automatic opening and closing of the water valves.
 
