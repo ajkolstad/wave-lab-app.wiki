@@ -1,0 +1,17 @@
+# Code Starting Line
+Shortly after our first conversation with Pour project partner we were given the code base for the existing system. The existing system was built upon Python web packages to serve a line graph history of depths, with a custom built API in order to interface with IP addressable water fill valves. Being designed and created in 2013, the employees who regularly used it were not knowledgable about the inner workings of the software besides its over-arching function, and as such, the first task was to unravel the development of the previous team.
+
+# Deconstruction Difficulty
+After discussing the design of the existing system with several members of the wave lab, Toby and I began to pick apart the python files supporting the valve API, in order to gain a better understanding of what the system was doing at what time.
+The primary difficulty that I found was in that many files were not actually used in production, and some were duplicated across several locations. It was particularly difficult to decipher what was production code and what were side tools or testing artifacts left behind during development. In addition to this uncertainty, unintuitive naming conventions were paired with a particular lack of comments in the valve API, presenting a slowed learning curve when it came to re-purposing the code. A configuration file holding local IP addresses turned out to be the key to the hierarchy, as it allowed us to pin down the network path to the valves and narrow down possible origins of bugs.
+
+# Testing
+Fully understanding the valve API and locating the valves on the network proved to be the first step in a frustrating process of making a software connection with the valves.
+My first hardware interaction design used an incomplete portion of the Adam API in order to try to directly access the status of the valve using socket level communication to read voltage levels on the Adam module, and map those across to various states.
+
+![Adam State Mappings](https://imgur.com/a/BIQeyyJ)
+
+This proved to be in-sufficient and resulted in some weird errors when attempting to run it. This was because the portions of the code that I had repurposed were (presumedly) left over from an older version of the software designed with Python3 in mind, while the Adam API was built for Python 2 in order to rely on a particular type definition that was no longer supported in Python 3. After redesigning a few of the variable types, the API worked as it was intended, and I was able to fully implement the automatic opening and closing of the water valves.
+
+# Project Rollout
+During an early project design period, Alex designed and implemented the database schema in a MySQL server, with the website being served by an Apache server. The software chosen to do this was XAMPP, capable of running both within the same program. This allowed us to run all the necessary components in a local manner in order to support development on each of our machines, but, this paradigm didn't precisely fit into the preferred university IT services. Some pieces of our project that worked in a local environment were met with some unexpected setbacks due to security and communication blocks between the MySQL server and the machine running software to actuate the water fill valves.
